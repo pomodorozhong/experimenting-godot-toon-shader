@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://b21dnnmotdlro"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wjvjx"]
+diffuse_mode = 3
+specular_mode = 1
+roughness = 0.0
+rim_enabled = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vkojo"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_wjvjx")
+mesh = SubResource("CapsuleMesh_vkojo")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(0.646383, -0.62929, 0.43149, 0.298661, 0.729054, 0.615859, -0.702133, -0.269212, 0.659192, 0.793047, 1.60028, 1.33038)
+spot_range = 9.37969
+spot_angle = 45.2211
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.830431, 0, -0.557122, 0, 1, 0, 0.557122, 0, 0.830431, -1.6555, 0.136533, 2.27701)
+fov = 50.1475
