@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://b21dnnmotdlro"]
+[gd_scene format=3 uid="uid://b21dnnmotdlro"]
 
-[ext_resource type="Shader" path="res://main.gdshader" id="1_0jxpd"]
+[ext_resource type="Shader" uid="uid://du5ntqafuqesu" path="res://main.gdshader" id="1_0jxpd"]
 [ext_resource type="PackedScene" uid="uid://babypivlo05yq" path="res://husky.tscn" id="2_ke4ah"]
 [ext_resource type="PackedScene" uid="uid://bbdo4cpmlqorr" path="res://shiba_inu.tscn" id="3_2sta7"]
+[ext_resource type="PackedScene" uid="uid://8hlj82bnknfn" path="res://dog_glb.tscn" id="4_1bvp3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rkg3n"]
 render_priority = 0
@@ -12,25 +13,30 @@ shader_parameter/light_steps = 6.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_vkojo"]
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" unique_id=653513335]
 
-[node name="Camera3D_LayDown" type="Camera3D" parent="."]
+[node name="Camera3D_LayDown" type="Camera3D" parent="." unique_id=1905758366]
 transform = Transform3D(0.62175, 0, -0.783216, 0, 1, 0, 0.783216, 0, 0.62175, -6.36962, 1.68862, 4.23494)
 fov = 41.7725
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1419213823]
 visible = false
 material_override = SubResource("ShaderMaterial_rkg3n")
 mesh = SubResource("CapsuleMesh_vkojo")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="."]
-transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0.0315466, 2, 5.4893)
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1013894680]
+transform = Transform3D(0.8660252, 0, -0.49999964, 0, 1, 0, 0.49999964, 0, 0.8660252, -3.5576828, 1.4, 3.1582127)
 light_color = Color(1, 0.685, 0.46, 1)
 light_energy = 1.486
-spot_range = 27.0
-spot_angle = 67.9424
+spot_range = 10.0
+spot_angle = 78.89222
 
-[node name="Husky" parent="." instance=ExtResource("2_ke4ah")]
+[node name="Husky" parent="." unique_id=1649203573 instance=ExtResource("2_ke4ah")]
+visible = false
 
-[node name="ShibaInu2" parent="." instance=ExtResource("3_2sta7")]
+[node name="ShibaInu2" parent="." unique_id=1936440065 instance=ExtResource("3_2sta7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1)
+visible = false
+
+[node name="DogGlb" parent="." unique_id=1685437705 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2, 0, -2.0663207e-07)
